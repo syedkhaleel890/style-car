@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Car | 3D Showroom</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js">
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="wordmark" href="#">STYLE<span>CAR</span></a>
+    <a href="#collection">The collection</a>
+  </header>
+
+  <main class="shell">
+    <section class="showroom" aria-labelledby="car-name">
+      <div class="info">
+        <p id="brand" class="brand"></p>
+        <h1 id="car-name">Loading showroom</h1>
+        <p id="description" class="description"></p>
+
+        <div class="navigation" role="group" aria-label="Browse cars">
+          <button id="previous" type="button">Previous car</button>
+          <button id="next" type="button">Next car</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <model-viewer
+          id="viewer"
+          alt="Interactive 3D car model"
+          camera-controls
+          touch-action="pan-y"
+          interaction-prompt="none"
+          shadow-intensity="1.2"
+          exposure="1.15"
+          field-of-view="32deg"
+          camera-orbit="35deg 72deg 115%">
+        </model-viewer>
+
+        <p id="status" role="status">Loading the 3D viewer…</p>
+      </div>
+
+      <div class="controls">
+        <p>Drag to rotate · Scroll or pinch to zoom</p>
+        <div class="angles" role="group" aria-label="Camera presets">
+          <button type="button" data-orbit="35deg 72deg 115%">Studio</button>
+          <button type="button" data-orbit="90deg 82deg 120%">Profile</button>
+          <button type="button" data-orbit="215deg 72deg 115%">Opposite</button>
+          <button type="button" data-orbit="35deg 22deg 125%">Overhead</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">The collection</h2>
+      <div id="car-list" class="car-list"></div>
+    </section>
+  </main>
+</body>
+</html>
