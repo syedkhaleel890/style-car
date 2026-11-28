@@ -1,0 +1,6 @@
+{
+  "name": "Apex Redline",
+  "description": "A motorsport-inspired supercar showcase featuring interactive pit-lane vehicle transitions, verified performance specs, and responsive editorial design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Redline — Supercar Showcase</title>
+    <meta
+      name="description"
+      content="Apex Redline is a motorsport-inspired supercar showcase featuring the Lamborghini Revuelto, Ferrari SF90 Stradale, Porsche 911 GT3 RS, McLaren 750S, and Bugatti Chiron Super Sport."
+    />
+    <meta property="og:title" content="Apex Redline — Supercar Showcase" />
+    <meta
+      property="og:description"
+      content="Explore five benchmark supercars with interactive pit-lane transitions, multi-angle photography, and transparent performance specifications."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#garage">Skip to Garage</a>
+
+    <!-- Compact Top Navigation -->
+    <header class="site-header" id="top">
+      <div class="header-inner container">
+        <a class="brand-wordmark" href="#top" aria-label="Apex Redline home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Apex Redline</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#garage">Garage</a>
+        </nav>
+
+        <div class="header-cta-wrap">
+          <a class="header-cta" href="#viewer">Pit-Lane Viewer</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <!-- Full-Width Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" id="hero-media">
+          <img
+            id="hero-image"
+            class="hero-image"
+            src="assets/images/revuelto-rear-track.jpg"
+            alt="Lamborghini Revuelto in a motorsport pit lane at twilight"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-fallback image-fallback" hidden>
+            <svg class="fallback-silhouette" viewBox="0 0 240 80" fill="none" aria-hidden="true">
+              <path
+                d="M18 54 L34 38 L78 30 L126 22 L176 28 L216 40 L226 52 L212 58 L194 58 A16 16 0 0 1 162 58 L78 58 A16 16 0 0 1 46 58 L24 58 Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <circle cx="62" cy="58" r="11" stroke="currentColor" stroke-width="2" />
+              <circle cx="178" cy="58" r="11" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span class="fallback-title">Lamborghini Revuelto</span>
+            <span class="fallback-note">Hero preview unavailable</span>
+          </div>
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content container">
+          <p class="hero-kicker">
+            <span>Five Flagship Machines</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Pit-Lane Telemetry &amp; Specs</span>
+          </p>
+          <h1 id="hero-title" class="hero-title">
+            Engineered Beyond the Redline
+          </h1>
+          <p class="hero-subtitle">
+            Explore five benchmark road-legal supercars—from naturally aspirated flat-six track specials to quad-turbocharged grand-touring hypercars—presented with transparent pricing context and verified performance data.
+          </p>
+          <div class="hero-actions">
+            <a id="explore-garage-btn" class="btn-primary" href="#garage">
+              Explore the Garage
+            </a>
+            <span class="hero-credit">
+              Featured: Lamborghini Revuelto &middot; Photo: Apex Redline Studio Archive
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Pit-Lane Car Viewer -->
+      <section class="viewer-section" id="viewer" aria-labelledby="viewer-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Interactive Showcase</p>
+              <h2 id="viewer-heading" class="section-title">Pit-Lane Car Viewer</h2>
+            </div>
+            <div class="viewer-controls" aria-label="Car navigation controls">
+              <button
+                type="button"
+                id="prev-car-btn"
+                class="btn-control"
+                aria-label="Previous car"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Prev</span>
+              </button>
+              <span id="viewer-counter" class="viewer-counter" aria-live="polite">
+                01 / 05
+              </span>
+              <button
+                type="button"
+                id="next-car-btn"
+                class="btn-control"
+                aria-label="Next car"
+              >
+                <span>Next</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pit-Lane Stage + Specification Panel -->
+          <div class="viewer-layout">
+            <div class="stage-column">
+              <div
+                class="pit-stage"
+                id="pit-stage"
+                tabindex="0"
+                role="region"
+                aria-roledescription="car viewer"
+                aria-label="Active supercar visual stage. Use left and right arrow keys to switch cars."
+              >
+                <div class="pit-track" id="pit-track">
+                  <!-- Active car slide is rendered here by script.js -->
+                </div>
+              </div>
+
+              <div class="stage-toolbar">
+                <div class="angle-selector" id="angle-selector" role="group" aria-label="Camera views">
+                  <!-- View buttons rendered dynamically for available angles -->
+                </div>
+                <p class="angle-availability" id="angle-availability"></p>
+              </div>
+
+              <p class="photo-credit" id="photo-credit"></p>
+            </div>
+
+            <aside class="spec-panel" id="spec-panel" aria-live="polite">
+              <!-- Active car specifications rendered by script.js -->
+            </aside>
+          </div>
+
+          <!-- Thumbnail Strip -->
+          <div
+            class="thumbnail-strip"
+            id="thumbnail-strip"
+            role="tablist"
+            aria-label="Select a supercar"
+          >
+            <!-- Thumbnails rendered from SUPERCAR_COLLECTION -->
+          </div>
+
+          <p class="keyboard-hint">
+            Keyboard shortcuts: Left / Right arrows to switch cars &middot; Home / End to jump to first or last &middot; Keys 1–5 for quick selection
+          </p>
+        </div>
+      </section>
+
+      <!-- Full Supercar Garage Collection -->
+      <section class="garage-section" id="garage" aria-labelledby="garage-heading">
+        <div class="container">
+          <div class="section-header garage-header">
+            <div>
+              <p class="section-kicker">Complete Lineup</p>
+              <h2 id="garage-heading" class="section-title">The Supercar Garage</h2>
+            </div>
+            <p class="garage-note">
+              All prices are approximate European benchmarks in EUR and vary by market, regional taxes, and factory specification. Select any vehicle to inspect it in the Pit-Lane Viewer.
+            </p>
+          </div>
+
+          <div class="garage-grid" id="garage-grid">
+            <!-- Five supercar cards rendered dynamically from SUPERCAR_COLLECTION -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-text">Apex Redline</span>
+          <p class="footer-disclaimer">
+            Static showcase built with HTML, CSS, and vanilla JavaScript. Performance figures reflect manufacturer claims; EUR pricing indicates approximate launch or market benchmarks.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#viewer">Viewer</a>
+          <a class="nav-link" href="#garage">Garage</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
