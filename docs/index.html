@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Sign in | Apex Redline</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: #100e10;
+      color: #faf6f7;
+      font-family: system-ui, sans-serif;
+    }
+
+    .login {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      width: min(920px, 100%);
+      overflow: hidden;
+      border: 1px solid #542831;
+      border-radius: 20px;
+      background: #181619;
+      box-shadow: 0 20px 60px #0008;
+    }
+
+    .cover {
+      display: flex;
+      align-items: flex-end;
+      min-height: 440px;
+      padding: clamp(24px, 5vw, 48px);
+      background:
+        linear-gradient(180deg, #120b1026, #10070bed),
+        url("./assets/images/revuelto-rear-track.jpg") center / cover,
+        #32141c;
+    }
+
+    .brand {
+      margin: 0;
+      padding-left: 16px;
+      border-left: 5px solid #ef314d;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      align-self: center;
+      min-width: 0;
+      padding: clamp(24px, 5vw, 48px);
+    }
+
+    h1 { margin: 0 0 8px; }
+    .intro { margin: 0 0 24px; color: #d1c6ca; }
+    form { display: grid; gap: 10px; }
+    label { font-weight: 600; }
+
+    input, button {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input {
+      margin-bottom: 8px;
+      border: 1px solid #76636a;
+      background: #100e10;
+      color: inherit;
+    }
+
+    button {
+      border: 0;
+      background: #ba1933;
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover:enabled { background: #d5223e; }
+    button:disabled { opacity: 0.65; cursor: wait; }
+    :focus-visible { outline: 3px solid #ff8496; outline-offset: 3px; }
+    #message { min-height: 1.5em; margin-bottom: 0; color: #ffabb8; }
+
+    @media (max-width: 680px) {
+      body { padding: 16px; }
+      .login { grid-template-columns: 1fr; }
+      .cover { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="login">
+    <div class="cover">
+      <p class="brand">Apex<br>Redline</p>
+    </div>
+
+    <section class="panel" aria-labelledby="login-title">
+      <h1 id="login-title">Sign in</h1>
+      <p class="intro">Sign in to open the supercar garage.</p>
+
+      <form id="login-form">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required disabled>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               autocomplete="current-password" required disabled>
+
+        <button id="sign-in" type="submit" disabled>Sign in</button>
+      </form>
+
+      <p id="message" role="status">Connecting to Firebase…</p>
+      <noscript>Enable JavaScript to sign in.</noscript>
+    </section>
+  </main>
+
+  <script type="module">
+    const form = document.getElementById("login-form");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const button = document.getElementById("sign-in");
+    const message = document.getElementById("message");
+
+    function openGarage() {
+      window.location.replace("./garage.html");
+    }
+
+    try {
+      const { auth } = await import("./firebase-config.js");
+      const { signInWithEmailAndPassword } = await import(
+        "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+      );
+
+      await auth.authStateReady();
+
+      if (auth.currentUser) {
+        openGarage();
+      } else {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (button.disabled) return;
+
+          button.disabled = true;
+          message.textContent = "Signing in…";
+
+          try {
+            await signInWithEmailAndPassword(
+              auth,
+              email.value.trim(),
+              password.value
+            );
+            password.value = "";
+            openGarage();
+          } catch (error) {
+            message.textContent = error.code === "auth/network-request-failed"
+              ? "Check your internet connection and try again."
+              : "Unable to sign in. Check your email and password.";
+            button.disabled = false;
+          }
+        });
+
+        email.disabled = false;
+        password.disabled = false;
+        button.disabled = false;
+        message.textContent = "";
+      }
+    } catch {
+      message.textContent =
+        "Could not connect to Firebase. Check firebase-config.js and refresh.";
+    }
+  </script>
+</body>
+</html>
