@@ -1,20 +1,12 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Apex Redline
 
-# Run and deploy your AI Studio app
+Apex Redline is a supercar showcase featuring the Lamborghini Revuelto,
+Ferrari SF90 Stradale, Porsche 911 GT3 RS, McLaren 750S, and Bugatti
+Chiron Super Sport.
 
-This contains everything you need to run your app locally.
+The live site is published on GitHub Pages from the `docs/` folder.
+The homepage is `docs/index.html`, and the garage page is
+`docs/garage.html`. The site uses HTML, CSS, JavaScript, and Firebase
+Authentication.
 
-View your app in AI Studio: https://ai.studio/apps/11c19608-7cd5-4441-b684-1402371b1d41
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+[Open the live website](https://syedkhaleel890.github.io/style-car/)
